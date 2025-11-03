@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      background-color: #f1f2f4;
+      padding-bottom: 80px;
+    }
+
+    .header-container {
+      background-color: #fff;
+      padding: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .menu-logo h4 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+      color: #212121;
+    }
+
+    .card {
+      background: white;
+      border-radius: 4px;
+      margin: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-box {
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .offerend-container {
+      text-align: center;
+      padding: 16px;
+      background: #fff3e0;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .offerend-container h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ff6f00;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      margin: 16px 0;
+    }
+
+    .section-divider::after {
+      content: '';
+      flex-grow: 1;
+      height: 1px;
+      background-color: #e0e0e0;
+    }
+
+    .form-check {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .form-check:hover {
+      border-color: #2874f0;
+    }
+
+    .form-check.active {
+      border-color: #2874f0;
+      background: #f0f7ff;
+    }
+
+    .form-check-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .pay-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .pay-logo-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: #212121;
+    }
+
+    .pay-button {
+      background: #FFBF00;
+      width: 100%;
+      height: 50px;
+      border-radius: 8px;
+      border: none;
+      color: #000;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .pay-button:hover {
+      background: #e6ac00;
+    }
+
+    .pay-button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .price-details {
+      margin-top: 16px;
+    }
+
+    .price-details h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: 14px;
+      color: #212121;
+    }
+
+    .price-row.total {
+      border-top: 2px dashed #e0e0e0;
+      margin-top: 8px;
+      padding-top: 16px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .text-success {
+      color: #388e3c !important;
+    }
+
+    .security-banner {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .security-banner img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 8px;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #2874f0;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .config-status {
+      background: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #2e7d32;
+    }
+
+    .config-status.loading {
+      background: #e3f2fd;
+      border-left-color: #2196f3;
+      color: #1565c0;
+    }
+
+    .config-status.error {
+      background: #ffebee;
+      border-left-color: #f44336;
+      color: #c62828;
+    }
+
+    /* Payment Processing Overlay */
+    .payment-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .payment-overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .payment-loader {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 30px;
+      text-align: center;
+      max-width: 320px;
+      width: 90%;
+      animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .spinner-circle {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      border: 4px solid #f0f0f0;
+      border-top: 4px solid #2874f0;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .payment-loader h3 {
+      font-size: 18px;
+      color: #212121;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .payment-loader p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .dots {
+      display: inline-block;
+    }
+
+    .dots span {
+      animation: blink 1.4s infinite;
+      opacity: 0;
+    }
+
+    .dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Payment Processing Overlay -->
+  <div class="payment-overlay" id="paymentOverlay">
+    <div class="payment-loader">
+      <div class="spinner-circle"></div>
+      <h3>Processing Payment</h3>
+      <p>Please wait while we verify your payment<span class="dots"><span>.</span><span>.</span><span>.</span></span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header-container">
+    <div class="header">
+      <div class="menu-icon" onclick="goBack()">
+        <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+          <path d="M17.556 7.847H1M7.45 1L1 7.877l6.45 6.817" stroke="#000" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="menu-logo">
+        <h4>Payments</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Indicator -->
+  <div class="card" style="padding: 0;">
+    <div class="progress-box">
+      <svg width="360" height="56" viewBox="0 0 360 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="18" r="9.5" fill="#2874F0" stroke="#2874F0" />
+        <path d="M57 18L59 20L63 16" stroke="white" stroke-width="2" fill="none" />
+        <circle cx="180" cy="18" r="9.5" fill="#2874F0" stroke="#2874F0" />
+        <path d="M177 18L179 20L183 16" stroke="white" stroke-width="2" fill="none" />
+        <circle cx="300" cy="18" r="9.5" fill="#2874F0" stroke="#2874F0" />
+        <text x="300" y="23" font-size="12" fill="white" text-anchor="middle" font-weight="bold">3</text>
+        <line x1="78" y1="18" x2="162" y2="18" stroke="#2874F0" stroke-width="2" />
+        <line x1="198" y1="18" x2="282" y2="18" stroke="#2874F0" stroke-width="2" />
+        <text x="60" y="45" font-size="11" fill="#212121" text-anchor="middle" font-weight="600">Add Address</text>
+        <text x="180" y="45" font-size="11" fill="#212121" text-anchor="middle" font-weight="600">Order Summary</text>
+        <text x="300" y="45" font-size="11" fill="#212121" text-anchor="middle" font-weight="600">Payment</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Configuration Status -->
+  <div class="card">
+    <div class="config-status loading" id="configStatus">
+      <span class="loading-spinner"></span> Loading payment configuration...
+    </div>
+  </div>
+
+  <!-- Offer Timer -->
+  <div class="card">
+    <div class="offerend-container">
+      <h4>Offer ends in <span id="offerTimer">06:15</span></h4>
+    </div>
+
+    <!-- Section Divider -->
+    <div class="section-divider">PAY ONLINE (PhonePe/Paytm/GPay/UPI)</div>
+
+    <!-- Payment Methods -->
+    <!-- <div class="form-check active" data-pay-type="phonepe">
+      <label class="form-check-label">
+        <img src="assets/phonepay.png" class="pay-logo" alt="PhonePe">
+        <span class="pay-logo-text">PhonePe</span>
+      </label>
+    </div> -->
+
+    <div class="form-check" data-pay-type="paytm">
+      <label class="form-check-label">
+        <img src="assets/paytm_icon.svg" class="pay-logo" alt="Paytm">
+        <span class="pay-logo-text">Paytm</span>
+      </label>
+    </div>
+
+    <div class="form-check" data-pay-type="gpay">
+      <label class="form-check-label">
+        <img src="assets/gpay.png" class="pay-logo" alt="Google Pay">
+        <span class="pay-logo-text">Google Pay</span>
+      </label>
+    </div>
+
+    <div class="form-check" data-pay-type="upi">
+      <label class="form-check-label">
+        <img src="assets/upi.png" class="pay-logo" alt="Other UPI">
+        <span class="pay-logo-text">Other UPI Apps</span>
+      </label>
+    </div>
+
+    <button class="pay-button" onclick="payNow()">Pay Now</button>
+  </div>
+
+  <!-- Price Details -->
+  <div class="card price-details">
+    <h3>Price Details</h3>
+    <div class="price-row">
+      <span>Price (1 item)</span>
+      <span id="priceItem">-</span>
+    </div>
+    <div class="price-row">
+      <span>Delivery Charges</span>
+      <span class="text-success">FREE</span>
+    </div>
+    <div class="price-row total">
+      <span>Amount Payable</span>
+      <span id="totalAmount">-</span>
+    </div>
+    <button class="pay-button" onclick="payNow()">Pay Now</button>
+  </div>
+
+  <!-- Security Banner -->
+  <div class="card security-banner">
+    <img src="assets/80.jpg" alt="Secure Payment">
+  </div>
+
+  <!-- Firebase Setup -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTGRrdXswKfoamYsOLUx10N3b70bY0-1Q",
+      authDomain: "student-agency-434.firebaseapp.com",
+      projectId: "student-agency-434",
+      storageBucket: "student-agency-434.firebasestorage.app",
+      messagingSenderId: "99002458997",
+      appId: "1:99002458997:web:7207f2025c7590157ce93c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.firebaseDB = { db, doc, getDoc };
+  </script>
+
+  <script>
+    let selectedPaymentMethod = 'phonepe';
+    let paymentAmount = 0;
+    let upiConfig = null;
+
+    function goBack() {
+      window.history.back();
+    }
+
+    // Load UPI Configuration from Firebase Firestore
+    async function loadUPIConfig() {
+      const statusEl = document.getElementById('configStatus');
+      try {
+        const db = window.firebaseDB.db;
+        const doc = window.firebaseDB.doc;
+        const getDoc = window.firebaseDB.getDoc;
+
+        const docSnap = await getDoc(doc(db, "config", "upi"));
+
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          upiConfig = {
+            upiId: data.upiId,
+            merchantName: data.merchantName,
+            transactionPrefix: data.transactionPrefix
+          };
+          statusEl.innerHTML = '✓ Payment configuration loaded successfully';
+          statusEl.className = 'config-status';
+          console.log('UPI Config loaded:', upiConfig);
+        } else {
+          upiConfig = {
+            upiId: 'merchant@upi',
+            merchantName: 'Shop Now',
+            transactionPrefix: 'TXN'
+          };
+          statusEl.innerHTML = '⚠ Using default payment configuration';
+          statusEl.className = 'config-status';
+          console.log('UPI config not found, using defaults');
+        }
+      } catch (error) {
+        upiConfig = {
+          upiId: 'merchant@upi',
+          merchantName: 'Shop Now',
+          transactionPrefix: 'TXN'
+        };
+        statusEl.innerHTML = '⚠ Error loading configuration, using defaults: ' + error.message;
+        statusEl.className = 'config-status error';
+        console.error('Error loading UPI config:', error);
+      }
+    }
+
+    function loadPaymentData() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const amount = urlParams.get('amount');
+
+      if (amount) {
+        paymentAmount = parseFloat(amount);
+        document.getElementById('priceItem').textContent = `₹${paymentAmount}`;
+        document.getElementById('totalAmount').textContent = `₹${paymentAmount}`;
+      } else {
+        const orderItem = JSON.parse(sessionStorage.getItem('orderItem'));
+        if (orderItem) {
+          paymentAmount = orderItem.sellingPrice;
+          document.getElementById('priceItem').textContent = `₹${paymentAmount}`;
+          document.getElementById('totalAmount').textContent = `₹${paymentAmount}`;
+        }
+      }
+    }
+
+    // Payment method selection
+    document.querySelectorAll('.form-check').forEach(element => {
+      element.addEventListener('click', function () {
+        document.querySelectorAll('.form-check').forEach(el => el.classList.remove('active'));
+        this.classList.add('active');
+        selectedPaymentMethod = this.getAttribute('data-pay-type');
+      });
+    });
+
+    // Offer timer
+    function startOfferTimer() {
+      let timeLeft = 375;
+      setInterval(() => {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('offerTimer').textContent =
+          `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (--timeLeft < 0) timeLeft = 375;
+      }, 1000);
+    }
+
+    function payNow() {
+      if (!paymentAmount) {
+        alert('Payment amount not found!');
+        return;
+      }
+
+      if (!upiConfig) {
+        alert('Payment configuration not loaded. Please refresh the page.');
+        return;
+      }
+
+      // Track payment click
+      trackPaymentClick();
+
+      // Show loading overlay
+      showPaymentProcessing();
+
+      const transactionRef = upiConfig.transactionPrefix
+      const upiId = upiConfig.upiId;
+      const merchantName = upiConfig.merchantName;
+
+      let redirectUrl = '';
+
+      // function getUPIUrl(app) {
+      //   if (app === 'gpay')
+      //     return `tez://upi/pay?pa=${UPI}&pn=FLIPKART&am=${totalAmount.toFixed(2)}&cu=INR&tn=Payment&tr=${tr}`;
+
+      //   if (app === 'phonepe')
+      //     return `phonepe://pay?pa=${UPI}&pn=FLIPKART&am=${totalAmount.toFixed(2)}&cu=INR&tr=${tr}`;
+
+      //   if (app === 'paytm')
+      //     return `paytmmp://pay?pa=${UPI}&pn=FLIPKART&am=${Math.round(totalAmount * 0.93)}&cu=INR&tr=${tr}`;
+      // }
+
+      switch (selectedPaymentMethod) {
+        case 'phonepe':
+          redirectUrl = `phonepe://pay?pa=${upiId}&pn=FLIPKART&am=${paymentAmount}&cu=INR&tr=${transactionRef}`;
+          break;
+        case 'paytm':
+          redirectUrl = `paytmmp://pay?pa=${upiId}&pn=FLIPKART&am=${paymentAmount}&cu=INR&tr=${transactionRef}`;
+          break;
+        case 'gpay':
+          redirectUrl = `tez://upi/pay?pa=${upiId}&pn=${encodeURIComponent(merchantName)}&mc=3526&tr=${transactionRef}&am=${paymentAmount}&cu=INR&tn=Payment`;
+          break;
+        case 'upi':
+          redirectUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(merchantName)}&tr=${transactionRef}&am=${paymentAmount}&cu=INR&tn=Payment`;
+          break;
+      }
+
+      console.log('Initiating payment:', {
+        url: redirectUrl,
+        amount: paymentAmount,
+        transactionRef,
+        merchantName,
+        paymentMethod: selectedPaymentMethod
+      });
+
+      // Try to open payment app
+      window.location.href = redirectUrl;
+
+      // Simulate payment processing and redirect to success page
+      // In production, you'd verify payment status from backend
+      setTimeout(() => {
+        // Navigate to order success page
+        window.location.href = 'order-success.html';
+      }, 13 * 1000); // 13 seconds loading time
+    }
+
+    function showPaymentProcessing() {
+      document.getElementById('paymentOverlay').classList.add('show');
+    }
+
+    function hidePaymentProcessing() {
+      document.getElementById('paymentOverlay').classList.remove('show');
+    }
+
+    // Track payment click in analytics
+    async function trackPaymentClick() {
+      try {
+        const { updateDoc, increment, doc: firestoreDoc } = await import('https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js');
+
+        await updateDoc(firestoreDoc(window.firebaseDB.db, "analytics", "dashboard"), {
+          paymentClicks: increment(1),
+          lastUpdated: new Date().toISOString()
+        });
+        console.log('✅ Payment click tracked');
+      } catch (error) {
+        console.log('Analytics tracking (not critical):', error.message);
+      }
+    }
+
+    // Handle visibility change (when user returns from payment app)
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        // User returned to the page
+        const overlay = document.getElementById('paymentOverlay');
+        if (overlay.classList.contains('show')) {
+          // Payment was in progress, redirect to success page
+          setTimeout(() => {
+            window.location.href = 'order-success.html';
+          }, 1500);
+        }
+      }
+    });
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', function () {
+      loadUPIConfig();
+      loadPaymentData();
+      startOfferTimer();
+    });
+  </script>
+</body>
+
+</html>

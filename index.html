@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <title>Flipkart - Deals of the Day - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      background-color: #f1f2f4;
+    }
+
+    .header {
+      background: white;
+      color: #fff;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .search-bar {
+      background: #fff;
+      padding: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 50px;
+      padding-left: 36px;
+      font-size: 14px;
+      border: 1px solid blue;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .banner-carousel {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .banner-carousel img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .banner-carousel img.active {
+      opacity: 1;
+    }
+
+    .deals-header {
+      background: #fff;
+      padding: 14px;
+      color: #2873ee;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .deals-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .deals-label {
+      font-size: 16px;
+      line-height: 30px;
+      font-weight: 500;
+    }
+
+    .timer {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.8;
+    }
+
+    .sale-button {
+      background: #fff;
+      color: red;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 12px;
+      background: #f1f2f4;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    .product-content {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .product-name {
+      font-size: 13px;
+      color: #212121;
+      line-height: 1.4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      min-height: 36px;
+      font-weight: 400;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .selling-price {
+      font-size: 16px;
+      color: #212121;
+      font-weight: 600;
+    }
+
+    .mrp {
+      font-size: 13px;
+      text-decoration: line-through;
+      color: #878787;
+    }
+
+    .discount-badge {
+      font-size: 12px;
+      color: #388e3c;
+      font-weight: 500;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .rating-badge {
+      background: #388e3c;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rating-count {
+      font-size: 11px;
+      color: #878787;
+    }
+
+    .delivery-text {
+      font-size: 11px;
+      color: #212121;
+      margin-top: 4px;
+    }
+
+    .admin-link {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      text-decoration: none;
+      z-index: 999;
+      transition: transform 0.3s;
+    }
+
+    .admin-link:hover {
+      transform: scale(1.1);
+    }
+
+    .admin-link svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    .empty-state {
+      background: #fff;
+      padding: 40px;
+      text-align: center;
+      color: #666;
+      width: 100%;
+      grid-column: 1 / -1;
+      border-radius: 8px;
+    }
+
+    .empty-state h2 {
+      color: #212121;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .empty-state p {
+      color: #999;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .product-image-wrapper {
+        height: 180px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="header">
+  </div>
+  <img style="width: 100vw;margin-left: -3px;" src="productAssets/header.png" class="logo" alt="Logo">
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" class="search-input" placeholder="Search for Products, Brands and More">
+  </div>
+  <img style="width: 100vw; " src="productAssets/watch/hero.jpg" alt="">
+
+  <!-- Banner Carousel -->
+  <div class="banner-carousel">
+    <div class="slides">
+      <img src="offers/banner1.jpg.jpeg" alt="Banner 1">
+      <img src="offers/banner2.jpg.jpeg" alt="Banner 2">
+      <img src="offers/banner3.jpg.jpeg" alt="Banner 3">
+      <img src="offers/banner4.webp" alt="Banner 4">
+    </div>
+  </div>
+
+  <!-- Deals Header -->
+  <div class="deals-header">
+    <div class="deals-info">
+      <div class="deals-label">Deals of the Day</div>
+      <div class="timer">
+        <svg class="clock-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z" />
+        </svg>
+        <span id="countdown">19:30</span>
+      </div>
+    </div>
+    <button class="sale-button">SALE IS LIVE</button>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- Admin Link -->
+  <a href="admin.html" class="admin-link" title="Admin Panel">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </svg>
+  </a>
+
+  <script src="products.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, setDoc, doc, increment } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTGRrdXswKfoamYsOLUx10N3b70bY0-1Q",
+      authDomain: "student-agency-434.firebaseapp.com",
+      databaseURL: "https://student-agency-434-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "student-agency-434",
+      storageBucket: "student-agency-434.firebasestorage.app",
+      messagingSenderId: "99002458997",
+      appId: "1:99002458997:web:7207f2025c7590157ce93c",
+      measurementId: "G-E4HMQTDTTX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function getProducts() {
+      try {
+        const snapshot = await getDocs(collection(db, "products"));
+        const products = [];
+        snapshot.forEach(docSnap => {
+          const p = docSnap.data();
+
+          let imagesArray = [];
+          if (p.images && Array.isArray(p.images)) {
+            imagesArray = p.images;
+          } else if (p.image) {
+            imagesArray = [p.image];
+          }
+
+          products.push({
+            id: docSnap.id,
+            name: p.name || "Unknown",
+            shortName: p.name || "Unknown",
+            thumbnail: p.image || (imagesArray.length > 0 ? imagesArray[0] : "https://via.placeholder.com/150?text=No+Image"),
+            images: imagesArray,
+            image: p.image || (imagesArray.length > 0 ? imagesArray[0] : ""),
+            colors: p.colors || [],
+            storages: p.storages || [],
+            sizes: p.sizes || [],
+            variants: p.variants || [{
+              color: '',
+              storage: '',
+              size: '',
+              mrp: p.mrp || 0,
+              sellingPrice: p.sellingPrice || 0,
+              discount: p.mrp ? Math.round(((p.mrp - (p.sellingPrice || 0)) / p.mrp) * 100) : 0
+            }],
+            defaultVariant: { color: '', storage: '', size: '' },
+            rating: p.rating || 4.0,
+            reviews: p.reviews || 0,
+            description: p.description || ""
+          });
+        });
+
+        console.log('Loaded products from Firebase:', products);
+        return products;
+      } catch (error) {
+        console.error('Error loading products:', error);
+        return [];
+      }
+    }
+
+    async function trackPageVisit() {
+      try {
+        await setDoc(doc(db, "analytics", "dashboard"), {
+          totalVisits: increment(1),
+          lastUpdated: new Date().toISOString()
+        }, { merge: true });
+        console.log('✅ Page visit tracked');
+      } catch (error) {
+        console.error('❌ Analytics error:', error);
+      }
+    }
+
+    async function init() {
+      const products = await getProducts();
+
+      trackPageVisit();
+
+      const images = document.querySelectorAll('.banner-carousel img');
+      let current = 0;
+
+      function showNextImage() {
+        if (images.length === 0) return;
+        images[current].classList.remove('active');
+        current = (current + 1) % images.length;
+        images[current].classList.add('active');
+      }
+
+      if (images.length > 0) {
+        images[current].classList.add('active');
+        setInterval(showNextImage, 3000);
+      }
+
+      function getProductById(id) {
+        return products.find(p => p.id === id);
+      }
+
+      function getDefaultVariant(product) {
+        return product.variants[0] || {};
+      }
+
+      function getProductListingData(product) {
+        const variant = getDefaultVariant(product);
+        return {
+          id: product.id,
+          name: product.shortName,
+          image: product.thumbnail,
+          mrp: variant.mrp,
+          sellingPrice: variant.sellingPrice,
+          discount: variant.discount,
+          rating: product.rating || 4.0,
+          reviews: product.reviews || 0
+        };
+      }
+
+      function navigateToProduct(productId) {
+        const product = getProductById(productId);
+        if (product) {
+          console.log('Sending product to product page:', product);
+          sessionStorage.setItem('currentProduct', JSON.stringify(product));
+          window.location.href = 'product.html?id=' + productId;
+        }
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        if (products.length === 0) {
+          grid.innerHTML = '<div class="empty-state"><h2>No Products</h2><p>Admin needs to add products</p></div>';
+          return;
+        }
+
+        grid.innerHTML = '';
+        products.forEach(product => {
+          const listingData = getProductListingData(product);
+          const card = document.createElement('a');
+          card.className = 'product-card';
+          card.href = '#';
+          card.onclick = (e) => {
+            e.preventDefault();
+            navigateToProduct(product.id);
+          };
+
+          card.innerHTML = `
+            <div class="product-image-wrapper">
+              <img src="${listingData.image}" alt="${listingData.name}" class="product-image" onerror="this.src='https://via.placeholder.com/200?text=No+Image'">
+            </div>
+            <div class="product-content">
+              <div class="product-name">${listingData.name}</div>
+              <div class="product-price-row">
+                <span class="selling-price">₹${listingData.sellingPrice}</span>
+                <span class="mrp">₹${listingData.mrp}</span>
+                <span class="discount-badge">${listingData.discount}% off</span>
+              </div>
+              <div class="rating-row">
+                <div class="rating-badge">
+                  <span>${listingData.rating}</span>
+                  <span>★</span>
+                </div>
+                <span class="rating-count">(${listingData.reviews.toLocaleString()})</span>
+              </div>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const seconds = now.getMinutes() * 60 + now.getSeconds();
+        const fiveMin = 60 * 20;
+        const timeleft = fiveMin - seconds % fiveMin;
+        const minutes = Math.floor(timeleft / 60);
+        const secs = timeleft % 60;
+        document.getElementById('countdown').textContent = `${minutes}:${secs.toString().padStart(2, '0')}`;
+      }
+
+      renderProducts();
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+    }
+
+    init();
+  </script>
+</body>
+
+</html>

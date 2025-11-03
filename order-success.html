@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Successful - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #ffd700;
+      position: absolute;
+      animation: confetti-fall 3s linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .success-container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.6s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon-wrapper {
+      position: relative;
+      margin: 0 auto 30px;
+      width: 120px;
+      height: 120px;
+    }
+
+    .success-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #388e3c 0%, #4caf50 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: scaleIn 0.5s ease-out 0.2s both;
+      box-shadow: 0 10px 30px rgba(56, 142, 60, 0.3);
+      position: relative;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .checkmark {
+      width: 60px;
+      height: 60px;
+      stroke: white;
+      stroke-width: 4;
+      stroke-linecap: round;
+      fill: none;
+      animation: drawCheck 0.6s ease-out 0.7s both;
+    }
+
+    @keyframes drawCheck {
+      from {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+      }
+
+      to {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .success-ring {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 140px;
+      height: 140px;
+      border: 3px solid #4caf50;
+      border-radius: 50%;
+      animation: ringExpand 1s ease-out 0.3s both;
+      opacity: 0;
+    }
+
+    @keyframes ringExpand {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .success-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #212121;
+      margin-bottom: 12px;
+      animation: fadeIn 0.5s ease-out 0.8s both;
+    }
+
+    .success-subtitle {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 25px;
+      animation: fadeIn 0.5s ease-out 1s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .order-details {
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 25px 0;
+      animation: fadeIn 0.5s ease-out 1.2s both;
+    }
+
+    .order-id {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .order-id strong {
+      color: #2874f0;
+      font-weight: 600;
+    }
+
+    .savings-banner {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      border: 2px solid #4caf50;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 25px 0;
+      animation: fadeIn 0.5s ease-out 1.4s both, pulse 2s ease-in-out 2s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.02);
+      }
+    }
+
+    .savings-banner::before {
+      content: '🎉';
+      position: absolute;
+      font-size: 80px;
+      opacity: 0.1;
+      right: -10px;
+      top: -10px;
+      animation: rotate 4s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .savings-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      animation: bounce 1s ease-in-out 1.6s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .savings-text {
+      font-size: 16px;
+      color: #2e7d32;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .savings-amount {
+      font-size: 32px;
+      font-weight: 900;
+      color: #1b5e20;
+      display: block;
+      margin: 8px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .savings-subtext {
+      font-size: 13px;
+      color: #388e3c;
+    }
+
+    .delivery-info {
+      background: #fff3e0;
+      border-left: 4px solid #ff9800;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: left;
+      animation: fadeIn 0.5s ease-out 1.6s both;
+    }
+
+    .delivery-info-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .delivery-info-text {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .product-summary {
+      border-top: 1px solid #e0e0e0;
+      padding-top: 20px;
+      margin-top: 20px;
+      animation: fadeIn 0.5s ease-out 1.8s both;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .product-image {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 14px;
+      color: #212121;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .product-qty {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      animation: fadeIn 0.5s ease-out 2s both;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #2874f0;
+      color: white;
+      box-shadow: 0 4px 12px rgba(40, 116, 240, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #1e5bc6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(40, 116, 240, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #2874f0;
+      border: 2px solid #2874f0;
+    }
+
+    .btn-secondary:hover {
+      background: #f0f7ff;
+      transform: translateY(-2px);
+    }
+
+    .floating-particles {
+      margin-bottom: 100px ;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0);
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(10px);
+      }
+    }
+
+    .whatsapp-btn {
+      background: #25d366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      animation: fadeIn 0.5s ease-out 2.2s both;
+    }
+
+    .whatsapp-btn:hover {
+      background: #20ba5a;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Particles -->
+  <div class="floating-particles" id="particles"></div>
+
+  <div class="success-container">
+    <!-- Success Icon with Ring Animation -->
+    <div class="success-icon-wrapper">
+      <div class="success-ring"></div>
+      <div class="success-icon">
+        <svg class="checkmark" viewBox="0 0 52 52">
+          <path d="M14 27l7 7 16-16" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <h1 class="success-title">Order Placed Successfully! 🎉</h1>
+    <p class="success-subtitle">Thank you for shopping with us</p>
+
+    <!-- Order Details -->
+    <div class="order-details">
+      <div class="order-id">
+        Order ID: <strong id="orderId">#ORD123456789</strong>
+      </div>
+      <div class="order-id">
+        Payment: <strong style="color: #4caf50;">✓ Successful</strong>
+      </div>
+    </div>
+
+    <!-- Savings Banner with Animation -->
+    <div class="savings-banner">
+      <svg class="savings-icon" viewBox="0 0 24 24" fill="#4caf50">
+        <path
+          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+      </svg>
+      <div class="savings-text">🎊 Congratulations! You Saved</div>
+      <span class="savings-amount" id="savingsAmount">₹458</span>
+      <div class="savings-subtext">on this order!</div>
+    </div>
+
+    <!-- Delivery Information -->
+    <div class="delivery-info">
+      <div class="delivery-info-title">
+        <span>📦</span>
+        <span>Delivery Information</span>
+      </div>
+      <div class="delivery-info-text">
+        Expected delivery by <strong id="deliveryDate">Nov 6, Thursday</strong><br>
+        Track your order for real-time updates
+      </div>
+    </div>
+
+    <!-- Product Summary -->
+    <div class="product-summary">
+      <div class="product-item">
+        <img id="productImage" src="" alt="Product" class="product-image">
+        <div class="product-info">
+          <div class="product-name" id="productName">Product Name</div>
+          <div class="product-qty">Qty: <span id="productQty">1</span> | Total: ₹<span id="totalAmount">141</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button class="btn btn-secondary" onclick="continueShopping()">
+        Continue Shopping
+      </button>
+      <button class="btn btn-primary" onclick="viewOrder()">
+        Track Order
+      </button>
+    </div>
+
+    <!-- WhatsApp Share Button -->
+    <button class="btn whatsapp-btn" onclick="shareOnWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+      </svg>
+      Share on WhatsApp
+    </button>
+  </div>
+
+  <script>
+    // Generate confetti
+    function createConfetti() {
+      const colors = ['#ffd700', '#ff6b9d', '#4caf50', '#2874f0', '#ff9800'];
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        document.body.appendChild(confetti);
+      }
+    }
+
+    // Generate floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 4 + 's';
+        particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        container.appendChild(particle);
+      }
+    }
+
+    // Load order data
+    function loadOrderData() {
+      const orderItem = JSON.parse(sessionStorage.getItem('orderItem') || '{}');
+      const addressData = JSON.parse(sessionStorage.getItem('addressData') || '{}');
+
+      // Generate Order ID
+      const orderId = 'ORD' + Date.now();
+      document.getElementById('orderId').textContent = '#' + orderId;
+
+      // Calculate savings
+      const quantity = orderItem.quantity || 1;
+      const mrp = orderItem.mrp || 0;
+      const sellingPrice = orderItem.sellingPrice || 0;
+      const totalMRP = mrp * quantity;
+      const totalSellingPrice = sellingPrice * quantity;
+      const finalTotal = orderItem.finalTotal || (totalSellingPrice + 9); // 9 = convenience + platform fee
+      const savings = totalMRP - finalTotal;
+
+      document.getElementById('savingsAmount').textContent = '₹' + savings;
+
+      // Product details
+      if (orderItem.thumbnail) {
+        document.getElementById('productImage').src = orderItem.thumbnail;
+      }
+      document.getElementById('productName').textContent = orderItem.productName || 'Product';
+      document.getElementById('productQty').textContent = quantity;
+      document.getElementById('totalAmount').textContent = finalTotal;
+
+      // Delivery date (3 days from now)
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + 3);
+      const options = { month: 'short', day: 'numeric', weekday: 'short' };
+      document.getElementById('deliveryDate').textContent = deliveryDate.toLocaleDateString('en-US', options);
+
+      // Store order in session for tracking
+      sessionStorage.setItem('lastOrderId', orderId);
+    }
+
+    function continueShopping() {
+      // Clear order data
+      sessionStorage.removeItem('orderItem');
+      sessionStorage.removeItem('addressData');
+      window.location.href = 'index.html';
+    }
+
+
+    function viewOrder() {
+      window.location.href = 'track-order.html';
+    }
+    // In production, redirect to order tracking page
+    // window.location.href = 'track-order.html';
+
+    function shareOnWhatsApp() {
+      const orderItem = JSON.parse(sessionStorage.getItem('orderItem') || '{}');
+      const orderId = document.getElementById('orderId').textContent;
+      const savings = document.getElementById('savingsAmount').textContent;
+
+      const message = `🎉 Order Placed Successfully!\n\n` +
+        `Order ID: ${orderId}\n` +
+        `Product: ${orderItem.productName || 'Product'}\n` +
+        `💰 I saved ${savings} on this order!\n\n` +
+        `Shop now at Shop Now!`;
+
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Initialize page
+    window.onload = function () {
+      createConfetti();
+      createParticles();
+      loadOrderData();
+
+      // Remove confetti after 5 seconds
+      setTimeout(() => {
+        document.querySelectorAll('.confetti').forEach(el => el.remove());
+      }, 5000);
+    };
+  </script>
+</body>
+
+</html>

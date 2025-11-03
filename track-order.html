@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f2f4;
+      font-size: 14px;
+      padding-bottom: 20px;
+    }
+
+    .header-container {
+      background-color: #2874f0;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: white;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .order-id-section {
+      flex: 1;
+    }
+
+    .order-id {
+      font-size: 16px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 8px;
+    }
+
+    .order-id span {
+      color: #2874f0;
+    }
+
+    .order-date {
+      font-size: 13px;
+      color: #878787;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-badge.in-transit {
+      background: #fff3e0;
+      color: #f57c00;
+      border: 1px solid #ffb74d;
+    }
+
+    .status-badge.delivered {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #81c784;
+    }
+
+    .status-badge.processing {
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #64b5f6;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+      }
+    }
+
+    .product-section {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .product-image {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .product-details {
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 15px;
+      color: #212121;
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .product-specs {
+      font-size: 13px;
+      color: #878787;
+      margin-bottom: 6px;
+    }
+
+    .product-qty {
+      font-size: 13px;
+      color: #212121;
+      margin-top: 12px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: #212121;
+      margin-top: 8px;
+    }
+
+    .delivery-section {
+      padding: 20px 0;
+    }
+
+    .delivery-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .expected-date {
+      font-size: 15px;
+      color: #388e3c;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .delivery-address {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .address-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 8px;
+    }
+
+    .address-text {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Timeline Styles */
+    .tracking-timeline {
+      position: relative;
+      padding: 30px 0 20px 0;
+    }
+
+    .timeline-header {
+      font-size: 16px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 25px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 60px;
+      padding-bottom: 35px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item:last-child .timeline-line {
+      display: none;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .timeline-icon.active {
+      background: linear-gradient(135deg, #388e3c 0%, #4caf50 100%);
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    .timeline-icon.pending {
+      background: #e0e0e0;
+    }
+
+    .timeline-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .timeline-icon.pending svg {
+      fill: #9e9e9e;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      width: 2px;
+      height: calc(100% - 5px);
+      background: #e0e0e0;
+    }
+
+    .timeline-line.active {
+      background: linear-gradient(180deg, #4caf50 0%, #e0e0e0 100%);
+    }
+
+    .timeline-content {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 4px;
+    }
+
+    .timeline-title.active {
+      color: #388e3c;
+    }
+
+    .timeline-date {
+      font-size: 12px;
+      color: #878787;
+      margin-bottom: 6px;
+    }
+
+    .timeline-description {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .timeline-location {
+      font-size: 12px;
+      color: #2874f0;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Help Section */
+    .help-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .help-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 2px solid #2874f0;
+      border-radius: 8px;
+      background: white;
+      color: #2874f0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .help-button:hover {
+      background: #2874f0;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(40, 116, 240, 0.3);
+    }
+
+    .help-button svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Delivery Partner Section */
+    .delivery-partner {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .partner-icon {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .partner-icon svg {
+      width: 30px;
+      height: 30px;
+      fill: #2874f0;
+    }
+
+    .partner-info {
+      flex: 1;
+    }
+
+    .partner-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 4px;
+    }
+
+    .partner-phone {
+      font-size: 13px;
+      color: #2874f0;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .order-header {
+        flex-direction: column;
+      }
+
+      .product-section {
+        flex-direction: column;
+      }
+
+      .product-image {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+      }
+
+      .help-section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header-container">
+    <div class="header">
+      <div class="menu-icon" onclick="goBack()">
+        <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+          <path d="M17.556 7.847H1M7.45 1L1 7.877l6.45 6.817" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>Track Order</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Order Header Card -->
+    <div class="card">
+      <div class="order-header">
+        <div class="order-id-section">
+          <div class="order-id">Order ID: <span id="orderId">#ORD123456789</span></div>
+          <div class="order-date" id="orderDate">Placed on Nov 3, 2024</div>
+        </div>
+        <div class="status-badge in-transit" id="statusBadge">
+          <span class="status-indicator"></span>
+          <span>In Transit</span>
+        </div>
+      </div>
+
+      <!-- Product Section -->
+      <div class="product-section">
+        <img id="productImage" src="https://via.placeholder.com/100" alt="Product" class="product-image">
+        <div class="product-details">
+          <div class="product-name" id="productName">Product Name</div>
+          <div class="product-specs" id="productSpecs">Color: Blue | Storage: 128GB</div>
+          <div class="product-qty">Quantity: <strong id="productQty">1</strong></div>
+          <div class="product-price">₹<span id="productPrice">141</span></div>
+        </div>
+      </div>
+
+      <!-- Delivery Section -->
+      <div class="delivery-section">
+        <div class="delivery-title">
+          <span>📦</span>
+          <span>Delivery Details</span>
+        </div>
+        <div class="expected-date">Expected by <span id="deliveryDate">Nov 6, Thursday</span></div>
+        
+        <div class="delivery-address">
+          <div class="address-title">Delivering to:</div>
+          <div class="address-text">
+            <strong id="customerName">John Doe</strong><br>
+            <span id="customerAddress">123, Street Name, City, State - 500001</span><br>
+            Phone: <span id="customerPhone">+91 9876543210</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking Timeline Card -->
+    <div class="card">
+      <div class="tracking-timeline">
+        <h3 class="timeline-header">Order Tracking</h3>
+
+        <!-- Order Placed -->
+        <div class="timeline-item">
+          <div class="timeline-icon active">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+            </svg>
+          </div>
+          <div class="timeline-line active"></div>
+          <div class="timeline-content">
+            <div class="timeline-title active">Order Placed</div>
+            <div class="timeline-date">Nov 3, 2024 | 10:30 AM</div>
+            <div class="timeline-description">Your order has been confirmed and is being processed</div>
+          </div>
+        </div>
+
+        <!-- Order Confirmed -->
+        <div class="timeline-item">
+          <div class="timeline-icon active">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+            </svg>
+          </div>
+          <div class="timeline-line active"></div>
+          <div class="timeline-content">
+            <div class="timeline-title active">Order Confirmed</div>
+            <div class="timeline-date">Nov 3, 2024 | 11:15 AM</div>
+            <div class="timeline-description">Seller has confirmed your order</div>
+          </div>
+        </div>
+
+        <!-- Shipped -->
+        <div class="timeline-item">
+          <div class="timeline-icon active">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm1.5-9H17V12h4.46L19.5 9.5zM6 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zM20 8l3 4v5h-2c0 1.66-1.34 3-3 3s-3-1.34-3-3H9c0 1.66-1.34 3-3 3s-3-1.34-3-3H1V6c0-1.11.89-2 2-2h14v4h3z"/>
+            </svg>
+          </div>
+          <div class="timeline-line active"></div>
+          <div class="timeline-content">
+            <div class="timeline-title active">Shipped</div>
+            <div class="timeline-date">Nov 4, 2024 | 09:00 AM</div>
+            <div class="timeline-description">Your order has been shipped from the warehouse</div>
+            <div class="timeline-location">📍 Mumbai Warehouse</div>
+          </div>
+        </div>
+
+        <!-- In Transit -->
+        <div class="timeline-item">
+          <div class="timeline-icon active">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+            </svg>
+          </div>
+          <div class="timeline-line"></div>
+          <div class="timeline-content">
+            <div class="timeline-title active">In Transit</div>
+            <div class="timeline-date">Nov 5, 2024 | 02:30 PM</div>
+            <div class="timeline-description">Package is on the way to your location</div>
+            <div class="timeline-location">📍 Hyderabad Hub</div>
+          </div>
+        </div>
+
+        <!-- Out for Delivery -->
+        <div class="timeline-item">
+          <div class="timeline-icon pending">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="timeline-line"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">Out for Delivery</div>
+            <div class="timeline-date">Expected: Nov 6, 2024</div>
+            <div class="timeline-description">Package will be out for delivery soon</div>
+          </div>
+        </div>
+
+        <!-- Delivered -->
+        <div class="timeline-item">
+          <div class="timeline-icon pending">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L4 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-8-5z"/>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Delivered</div>
+            <div class="timeline-date">Expected: Nov 6, 2024</div>
+            <div class="timeline-description">Package will be delivered to you</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Partner -->
+      <div class="delivery-partner">
+        <div class="partner-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm1.5-9H17V12h4.46L19.5 9.5zM6 18.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zM20 8l3 4v5h-2c0 1.66-1.34 3-3 3s-3-1.34-3-3H9c0 1.66-1.34 3-3 3s-3-1.34-3-3H1V6c0-1.11.89-2 2-2h14v4h3z"/>
+          </svg>
+        </div>
+        <div class="partner-info">
+          <div class="partner-name">Delivery Partner: Express Shipping</div>
+          <div class="partner-phone">Tracking ID: ES12345678901</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="card">
+      <h3 style="font-size: 16px; font-weight: 600; color: #212121; margin-bottom: 15px;">Need Help?</h3>
+      <div class="help-section">
+        <button class="help-button" onclick="contactSupport()">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+          </svg>
+          <span>Contact Support</span>
+        </button>
+        <button class="help-button" onclick="cancelOrder()">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+          <span>Cancel Order</span>
+        </button>
+        <button class="help-button" onclick="downloadInvoice()">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+          </svg>
+          <span>Download Invoice</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function loadOrderData() {
+      // Load from session storage
+      const orderItem = JSON.parse(sessionStorage.getItem('orderItem') || '{}');
+      const addressData = JSON.parse(sessionStorage.getItem('addressData') || '{}');
+      const orderId = sessionStorage.getItem('lastOrderId') || 'ORD' + Date.now();
+
+      // Set order ID
+      document.getElementById('orderId').textContent = '#' + orderId;
+
+      // Set order date (current date)
+      const orderDate = new Date();
+      const dateOptions = { month: 'short', day: 'numeric', year: 'numeric' };
+      document.getElementById('orderDate').textContent = 'Placed on ' + orderDate.toLocaleDateString('en-US', dateOptions);
+
+      // Set delivery date (3 days from now)
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + 3);
+      const deliveryOptions = { month: 'short', day: 'numeric', weekday: 'long' };
+      document.getElementById('deliveryDate').textContent = deliveryDate.toLocaleDateString('en-US', deliveryOptions);
+
+      // Set product details
+      if (orderItem.thumbnail) {
+        document.getElementById('productImage').src = orderItem.thumbnail;
+      }
+      document.getElementById('productName').textContent = orderItem.productName || 'Product Name';
+      
+      let specs = '';
+      if (orderItem.color) specs += `Color: ${orderItem.color}`;
+      if (orderItem.storage) specs += ` | Storage: ${orderItem.storage}`;
+      if (orderItem.size) specs += ` | Size: ${orderItem.size}`;
+      document.getElementById('productSpecs').textContent = specs || 'No specifications';
+      
+      document.getElementById('productQty').textContent = orderItem.quantity || 1;
+      document.getElementById('productPrice').textContent = orderItem.finalTotal || orderItem.sellingPrice || 0;
+
+      // Set address details
+      if (addressData.fullName) {
+        document.getElementById('customerName').textContent = addressData.fullName;
+        document.getElementById('customerAddress').textContent = 
+          `${addressData.houseNo}, ${addressData.roadName}, ${addressData.city}, ${addressData.state} - ${addressData.pincode}`;
+        document.getElementById('customerPhone').textContent = addressData.mobileNumber;
+      }
+    }
+
+    function contactSupport() {
+      const orderId = document.getElementById('orderId').textContent;
+      const message = `Hi, I need help with my order ${orderId}`;
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    function cancelOrder() {
+      if (confirm('Are you sure you want to cancel this order?')) {
+        alert('Order cancellation request submitted. Our team will contact you shortly.');
+      }
+    }
+
+    function downloadInvoice() {
+      alert('Invoice download feature will be available after delivery.');
+    }
+
+    // Initialize page
+    window.onload = loadOrderData;
+  </script>
+</body>
+</html>

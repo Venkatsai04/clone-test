@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Delivery Address - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      background-color: #f1f2f4;
+    }
+
+    .header-container {
+      background-color: #fff;
+      padding: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .menu-logo h4 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+      color: #212121;
+    }
+
+    .card {
+      background: white;
+      border-radius: 4px;
+      margin: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+    }
+
+    .progress-box {
+      height: 56px;
+      text-align: center;
+      background: #fff;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 8px -8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .card-body {
+      padding: 16px;
+      padding-bottom: 80px;
+    }
+
+    .form-floating {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .form-floating input,
+    .form-floating select {
+      width: 100%;
+      height: 50px;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.24);
+      border-radius: 4px;
+      outline: none;
+      background: white;
+    }
+
+    .form-floating input:focus,
+    .form-floating select:focus {
+      border-color: #2874f0;
+    }
+
+    .form-floating label {
+      position: absolute;
+      left: 12px;
+      top: 14px;
+      font-size: 14px;
+      color: #878787;
+      pointer-events: none;
+      transition: all 0.2s;
+      background: white;
+      padding: 0 4px;
+    }
+
+    .form-floating input:focus ~ label,
+    .form-floating input:not(:placeholder-shown) ~ label,
+    .form-floating select ~ label {
+      top: -8px;
+      left: 8px;
+      font-size: 12px;
+      color: #2874f0;
+    }
+
+    .form-floating input::placeholder {
+      color: transparent;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .col-6 {
+      flex: 1;
+    }
+
+    .card-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 16px;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    .common-button {
+      background: rgb(251, 100, 27);
+      width: 100%;
+      height: 50px;
+      border: 1px solid #e88406;
+      border-radius: 4px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .common-button:hover {
+      background: rgb(230, 90, 20);
+    }
+
+    .mb-70 {
+      margin-bottom: 70px;
+    }
+
+    select option {
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header-container">
+    <div class="header">
+      <div class="menu-icon" onclick="goBack()">
+        <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+          <path d="M17.556 7.847H1M7.45 1L1 7.877l6.45 6.817" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="menu-logo">
+        <h4>Add delivery address</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="mb-70">
+    <div class="card">
+      <!-- Progress Indicator -->
+      <div class="progress-box">
+        <svg width="360" height="56" viewBox="0 0 360 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M360 0H0V56H360V0Z" fill="white"/>
+          <circle cx="60" cy="18" r="9.5" fill="#2874F0" stroke="#2874F0"/>
+          <text x="60" y="23" font-size="12" fill="white" text-anchor="middle" font-weight="bold">1</text>
+          <circle cx="180" cy="18" r="9.5" fill="white" stroke="#2874F0"/>
+          <text x="180" y="23" font-size="12" fill="#2874F0" text-anchor="middle" font-weight="bold">2</text>
+          <circle cx="300" cy="18" r="9.5" fill="white" stroke="#2874F0"/>
+          <text x="300" y="23" font-size="12" fill="#2874F0" text-anchor="middle" font-weight="bold">3</text>
+          <line x1="78" y1="18" x2="162" y2="18" stroke="#DBDBDB" stroke-width="1"/>
+          <line x1="198" y1="18" x2="282" y2="18" stroke="#DBDBDB" stroke-width="1"/>
+          <text x="60" y="45" font-size="11" fill="#212121" text-anchor="middle" font-weight="600">Add Address</text>
+          <text x="180" y="45" font-size="11" fill="#666666" text-anchor="middle">Order Summary</text>
+          <text x="300" y="45" font-size="11" fill="#666666" text-anchor="middle">Payment</text>
+        </svg>
+      </div>
+
+      <!-- Form -->
+      <form id="addressForm" onsubmit="handleSubmit(event)">
+        <div class="card-body">
+          <div class="form-floating">
+            <input type="text" id="name" placeholder="Full name" required>
+            <label for="name">Full Name</label>
+          </div>
+
+          <div class="form-floating">
+            <input type="tel" id="number" placeholder="Mobile number" pattern="[0-9]{10}" required>
+            <label for="number">Mobile number</label>
+          </div>
+
+          <div class="form-floating">
+            <input type="text" id="pin" placeholder="PIN code" pattern="[0-9]{6}" required>
+            <label for="pin">Pincode</label>
+          </div>
+
+          <div class="row">
+            <div class="col-6 form-floating">
+              <input type="text" id="city" placeholder="Town/City" required>
+              <label for="city">City</label>
+            </div>
+            <div class="col-6 form-floating">
+              <select id="state" required>
+                <option value="">Select State</option>
+                <option value="AP">Andhra Pradesh</option>
+                <option value="AR">Arunachal Pradesh</option>
+                <option value="AS">Assam</option>
+                <option value="BR">Bihar</option>
+                <option value="CT">Chhattisgarh</option>
+                <option value="DL">Delhi</option>
+                <option value="GA">Goa</option>
+                <option value="GJ">Gujarat</option>
+                <option value="HR">Haryana</option>
+                <option value="HP">Himachal Pradesh</option>
+                <option value="JK">Jammu & Kashmir</option>
+                <option value="JH">Jharkhand</option>
+                <option value="KA">Karnataka</option>
+                <option value="KL">Kerala</option>
+                <option value="MP">Madhya Pradesh</option>
+                <option value="MH">Maharashtra</option>
+                <option value="MN">Manipur</option>
+                <option value="ML">Meghalaya</option>
+                <option value="MZ">Mizoram</option>
+                <option value="NL">Nagaland</option>
+                <option value="OR">Odisha</option>
+                <option value="PB">Punjab</option>
+                <option value="RJ">Rajasthan</option>
+                <option value="SK">Sikkim</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="TS">Telangana</option>
+                <option value="TR">Tripura</option>
+                <option value="UK">Uttarakhand</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="WB">West Bengal</option>
+                <option value="AN">Andaman & Nicobar</option>
+                <option value="CH">Chandigarh</option>
+                <option value="DN">Dadra and Nagar Haveli</option>
+                <option value="DD">Daman & Diu</option>
+                <option value="LD">Lakshadweep</option>
+                <option value="PY">Puducherry</option>
+              </select>
+              <label for="state">State</label>
+            </div>
+          </div>
+
+          <div class="form-floating">
+            <input type="text" id="flat" placeholder="Flat, House.no, Building, Company" required>
+            <label for="flat">House No., Building Name</label>
+          </div>
+
+          <div class="form-floating">
+            <input type="text" id="area" placeholder="Area, Colony, Street, Sector, Village" required>
+            <label for="area">Road name, Area, Colony</label>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <button type="submit" class="common-button">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      // Get form values
+      const addressData = {
+        fullName: document.getElementById('name').value,
+        mobileNumber: document.getElementById('number').value,
+        pincode: document.getElementById('pin').value,
+        city: document.getElementById('city').value,
+        state: document.getElementById('state').value,
+        houseNo: document.getElementById('flat').value,
+        roadName: document.getElementById('area').value
+      };
+
+      // Store in sessionStorage
+      sessionStorage.setItem('addressData', JSON.stringify(addressData));
+
+      // Navigate to order summary page
+      window.location.href = 'orderSumm.html';
+    }
+
+    // Load saved data if exists (for edit)
+    window.onload = function() {
+      const saved = sessionStorage.getItem('addressData');
+      if (saved) {
+        const data = JSON.parse(saved);
+        document.getElementById('name').value = data.fullName || '';
+        document.getElementById('number').value = data.mobileNumber || '';
+        document.getElementById('pin').value = data.pincode || '';
+        document.getElementById('city').value = data.city || '';
+        document.getElementById('state').value = data.state || '';
+        document.getElementById('flat').value = data.houseNo || '';
+        document.getElementById('area').value = data.roadName || '';
+      }
+    };
+  </script>
+</body>
+</html>

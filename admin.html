@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', 'Roboto', sans-serif;
+      background: #0a0a0a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .video-background video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: 0.3;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(10,10,10,0.7) 0%, rgba(0,0,0,0.95) 100%);
+      z-index: 1;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 2;
+      background: rgba(10, 10, 20, 0.85);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 
+        0 0 60px rgba(0, 255, 255, 0.3),
+        0 0 100px rgba(255, 0, 255, 0.2),
+        inset 0 0 40px rgba(0, 255, 255, 0.05);
+      width: 100%;
+      max-width: 450px;
+      padding: 50px 40px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      animation: borderGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% {
+        box-shadow: 
+          0 0 60px rgba(0, 255, 255, 0.3),
+          0 0 100px rgba(255, 0, 255, 0.2),
+          inset 0 0 40px rgba(0, 255, 255, 0.05);
+      }
+      50% {
+        box-shadow: 
+          0 0 80px rgba(255, 0, 255, 0.4),
+          0 0 120px rgba(0, 255, 255, 0.3),
+          inset 0 0 40px rgba(255, 0, 255, 0.05);
+      }
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .admin-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #00ffff 0%, #ff00ff 50%, #ffaa00 100%);
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: iconPulse 2s ease-in-out infinite, iconRotate 10s linear infinite;
+      box-shadow: 
+        0 0 40px rgba(0, 255, 255, 0.5),
+        0 0 60px rgba(255, 0, 255, 0.3);
+    }
+
+    @keyframes iconPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+          0 0 40px rgba(0, 255, 255, 0.5),
+          0 0 60px rgba(255, 0, 255, 0.3);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 
+          0 0 60px rgba(0, 255, 255, 0.7),
+          0 0 80px rgba(255, 0, 255, 0.5);
+      }
+    }
+
+    @keyframes iconRotate {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(360deg); }
+    }
+
+    .admin-icon svg {
+      width: 50px;
+      height: 50px;
+      fill: #000;
+    }
+
+    .login-header h1 {
+      font-size: 36px;
+      background: linear-gradient(90deg, #00ffff, #ff00ff, #00ffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      animation: gradientShift 3s linear infinite;
+      text-transform: uppercase;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .login-header p {
+      color: #00ffff;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: #00ffff;
+      margin-bottom: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 52px;
+      padding: 0 20px;
+      font-size: 15px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      border-radius: 12px;
+      outline: none;
+      color: #fff;
+      transition: all 0.3s ease;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .form-group input:focus {
+      border-color: #00ffff;
+      box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.4),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .login-button {
+      width: 100%;
+      height: 56px;
+      background: linear-gradient(135deg, #00ffff 0%, #ff00ff 50%, #ffaa00 100%);
+      background-size: 200% auto;
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+    }
+
+    .login-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-button:hover::before {
+      left: 100%;
+    }
+
+    .login-button:hover:not(:disabled) {
+      background-position: 100% center;
+      box-shadow: 0 0 50px rgba(0, 255, 255, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .login-button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .login-button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .error-message {
+      background: rgba(255, 0, 100, 0.2);
+      border: 2px solid #ff0066;
+      color: #ff0066;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 25px;
+      display: none;
+      text-align: center;
+      animation: errorShake 0.5s;
+      box-shadow: 0 0 20px rgba(255, 0, 100, 0.3);
+    }
+
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #00ffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .config-status {
+      background: rgba(0, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);
+      display: none;
+    }
+
+    .config-status.show {
+      display: block;
+    }
+
+    .config-status.loading {
+      background: rgba(33, 150, 243, 0.1);
+      border-color: rgba(33, 150, 243, 0.3);
+      color: #64b5f6;
+    }
+
+    .config-status.success {
+      background: rgba(76, 175, 80, 0.1);
+      border-color: rgba(76, 175, 80, 0.3);
+      color: #81c784;
+    }
+
+    .config-status.error {
+      background: rgba(244, 67, 54, 0.1);
+      border-color: rgba(244, 67, 54, 0.3);
+      color: #ef5350;
+    }
+
+    .demo-credentials {
+      background: rgba(0, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 25px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+
+    .demo-credentials strong {
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    .neon-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+      margin: 30px 0;
+      animation: lineGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes lineGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; box-shadow: 0 0 10px #00ffff; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-heights-in-a-sunset-26070-large.mp4" type="video/mp4">
+    </video>
+  </div>
+  
+  <div class="overlay"></div>
+
+  <div class="login-container">
+    <div class="admin-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+    
+    <div class="login-header">
+      <h1>Admin Panel</h1>
+      <p>Access Control System</p>
+    </div>
+
+    <div class="config-status loading show" id="configStatus">
+      <span class="loading-spinner"></span> Loading credentials...
+    </div>
+
+    <div class="error-message" id="errorMessage">
+      ⚠️ Invalid credentials detected!
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+
+      <button type="submit" class="login-button" id="loginBtn">Access System</button>
+    </form>
+
+    <div class="neon-line"></div>
+
+    <div class="demo-credentials" id="demoCredentials" style="display: none;">
+      <strong>🔐 Demo Access:</strong><br>
+      Username: <span id="demoUsername">-</span><br>
+      Password: <span id="demoPassword">-</span>
+    </div>
+  </div>
+
+  <!-- Firebase Setup -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTGRrdXswKfoamYsOLUx10N3b70bY0-1Q",
+      authDomain: "student-agency-434.firebaseapp.com",
+      projectId: "student-agency-434",
+      storageBucket: "student-agency-434.firebasestorage.app",
+      messagingSenderId: "99002458997",
+      appId: "1:99002458997:web:7207f2025c7590157ce93c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.firebaseDB = { db, doc, getDoc };
+  </script>
+
+  <script>
+    let adminCredentials = null;
+
+    // Load admin credentials from Firebase Firestore
+    async function loadAdminCredentials() {
+      const statusEl = document.getElementById('configStatus');
+      const demoCredsEl = document.getElementById('demoCredentials');
+
+      try {
+        const db = window.firebaseDB.db;
+        const doc = window.firebaseDB.doc;
+        const getDoc = window.firebaseDB.getDoc;
+
+        // Fetch admin config from Firestore
+        const docSnap = await getDoc(doc(db, "config", "admin"));
+
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          adminCredentials = {
+            username: data.username,
+            password: data.password,
+            email: data.email || ''
+          };
+
+          // Show demo credentials
+          document.getElementById('demoUsername').textContent = adminCredentials.username;
+          document.getElementById('demoPassword').textContent = adminCredentials.password;
+          demoCredsEl.style.display = 'block';
+
+          statusEl.className = 'config-status success show';
+          statusEl.innerHTML = '✓ Admin credentials loaded from database';
+          
+          console.log('Admin credentials loaded successfully');
+        } else {
+          // Use default credentials
+          adminCredentials = {
+            username: 'admin',
+            password: 'admin123',
+            email: ''
+          };
+
+          document.getElementById('demoUsername').textContent = 'admin';
+          document.getElementById('demoPassword').textContent = 'admin123';
+          demoCredsEl.style.display = 'block';
+
+          statusEl.className = 'config-status show';
+          statusEl.innerHTML = '⚠ Using default credentials';
+          
+          console.log('Admin config not found, using defaults');
+        }
+      } catch (error) {
+        // Fallback to default credentials on error
+        adminCredentials = {
+          username: 'admin',
+          password: 'admin123',
+          email: ''
+        };
+
+        document.getElementById('demoUsername').textContent = 'admin';
+        document.getElementById('demoPassword').textContent = 'admin123';
+        document.getElementById('demoCredentials').style.display = 'block';
+
+        statusEl.className = 'config-status error show';
+        statusEl.innerHTML = '⚠ Error loading credentials, using defaults: ' + error.message;
+        
+        console.error('Error loading admin credentials:', error);
+      }
+
+      // Hide loading status after 3 seconds
+      setTimeout(() => {
+        statusEl.style.display = 'none';
+      }, 3000);
+    }
+
+    // Handle form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (!adminCredentials) {
+        alert('Credentials not loaded. Please refresh the page.');
+        return;
+      }
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorMessage = document.getElementById('errorMessage');
+      const loginBtn = document.getElementById('loginBtn');
+
+      // Disable button during processing
+      loginBtn.disabled = true;
+
+      if (username === adminCredentials.username && password === adminCredentials.password) {
+        const adminData = {
+          username: username,
+          email: adminCredentials.email,
+          loginTime: new Date().toISOString(),
+          isAdmin: true
+        };
+        sessionStorage.setItem('adminSession', JSON.stringify(adminData));
+        
+        // Redirect to admin panel
+        setTimeout(() => {
+          window.location.href = 'admin-panel.html';
+        }, 500);
+      } else {
+        errorMessage.classList.add('show');
+        loginBtn.disabled = false;
+        
+        setTimeout(() => {
+          errorMessage.classList.remove('show');
+        }, 3000);
+      }
+    });
+
+    // Load credentials on page load
+    window.addEventListener('DOMContentLoaded', function() {
+      loadAdminCredentials();
+    });
+  </script>
+</body>
+</html>

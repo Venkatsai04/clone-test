@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      background-color: white;
+      padding-bottom: 70px;
+    }
+
+    .header-container {
+      background-color: #2874f0;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: white;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .menu-logo img {
+      height: 30px;
+    }
+
+    .product-slider {
+      position: relative;
+      background: white;
+      padding: 20px;
+    }
+
+    .love-icon,
+    .share-icon {
+      width: 36px;
+      height: 36px;
+      background-color: #fff;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 24px 24px;
+      border-radius: 50%;
+      position: absolute;
+      right: 15px;
+      border: 1px solid #eee;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .love-icon {
+      top: 15px;
+    }
+
+    .share-icon {
+      top: 65px;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.3s ease;
+    }
+
+    .carousel-item {
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f5f5;
+      min-height: 300px;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: contain;
+    }
+
+    .carousel-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 15px;
+      list-style: none;
+    }
+
+    .carousel-indicators li {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ddd;
+      cursor: pointer;
+    }
+
+    .carousel-indicators li.active {
+      background-color: #2874f0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .product-title {
+      font-size: 16px;
+      color: #212121;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .assured-badge {
+      width: 100px;
+      margin: 10px 0;
+      display: none;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .discount {
+      color: #388e3c;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .mrp {
+      text-decoration: line-through;
+      color: #878787;
+      font-size: 14px;
+    }
+
+    .price {
+      color: #212121;
+      font-weight: 500;
+      font-size: 20px;
+    }
+
+    .offerend-container {
+      padding: 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .offer-timer {
+      color: #ff6161;
+    }
+
+    .pay-banner img {
+      width: 100%;
+      padding: 16px;
+      max-height: 200px;
+      object-fit: contain;
+    }
+
+    .feature-container {
+      display: flex;
+      padding: 16px;
+      gap: 8px;
+    }
+
+    .featured-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .featured-img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 8px;
+      object-fit: contain;
+    }
+
+    .feature-title {
+      font-size: 12px;
+      color: #212121;
+    }
+
+    .color-div,
+    .storage-div,
+    .size-div {
+      padding: 16px;
+    }
+
+    .color-div h4,
+    .storage-div h4,
+    .size-div h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #212121;
+    }
+
+    .color-list,
+    .storage-list,
+    .size-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .color-item,
+    .storage-item,
+    .size-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: fit-content;
+    }
+
+    .color-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 100px;
+    }
+
+    .color-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .color-item.active,
+    .storage-item.active,
+    .size-item.active {
+      border-color: #2874f0;
+      box-shadow: 0 0 0 1px #2874f0;
+    }
+
+    .color-name,
+    .storage-name,
+    .size-name {
+      font-size: 13px;
+      color: #212121;
+    }
+
+    .button-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+
+    .product-page-buy {
+      flex: 1;
+      height: 50px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .buynow-button-white {
+      background: #fff;
+      color: #2874f0;
+      border-right: 1px solid #f0f0f0;
+    }
+
+    .buynow-button {
+      background: #ff9f00;
+      color: #fff;
+    }
+
+    .desc-images-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .desc-image {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      height: 100%;
+      background: #f5f5f5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header-container">
+    <div class="header">
+      <div class="menu-icon" onclick="goBack()">
+        <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+          <path d="M17.556 7.847H1M7.45 1L1 7.877l6.45 6.817" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="menu-logo">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'%3E%3Ctext x='10' y='35' font-family='Arial' font-size='30' font-weight='bold' fill='white'%3EShopNow%3C/text%3E%3C/svg%3E"
+          alt="Logo">
+      </div>
+      <div style="flex: 1"></div>
+      <div class="menu-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="white">
+          <path
+            d="m11.618 9.897l4.225 4.212c.092.092.101.232.02.313l-1.465 1.46c-.081.081-.221.072-.314-.02l-4.216-4.203" />
+          <path
+            d="m6.486 10.901c-2.42 0-4.381-1.956-4.381-4.368 0-2.413 1.961-4.369 4.381-4.369 2.42 0 4.381 1.956 4.381 4.369 0 2.413-1.961 4.368-4.381 4.368m0-10.835c-3.582 0-6.486 2.895-6.486 6.467 0 3.572 2.904 6.467 6.486 6.467 3.582 0 6.486-2.895 6.486-6.467 0-3.572-2.904-6.467-6.486-6.467" />
+        </svg>
+      </div>
+      <div class="menu-icon">
+        <svg width="16" height="16" viewBox="0 0 15 15" fill="white">
+          <path
+            d="m5.189 13.04c0 .996-.791 1.804-1.767 1.804-.976 0-1.767-.808-1.767-1.804 0-.996.791-1.804 1.767-1.804.976 0 1.767.808 1.767 1.804" />
+          <path
+            d="m14.912 2.259h-14.298l2.247 6.917c.042.129.16.216.293.216h8.06c-.064.69-.629 1.841-1.702 1.841h-6.04l1.072 1.991h5.611c1.881 0 2.938-2.278 3.657-4.719.888-3.01 1.219-6.245 1.106-6.245" />
+          <path
+            d="m13.424 13.325c0 .837-.664 1.516-1.484 1.516-.82 0-1.484-.679-1.484-1.516 0-.837.664-1.516 1.484-1.516.82 0 1.484.679 1.484 1.516" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="product-slider">
+      <div class="love-icon"></div>
+      <div class="share-icon"></div>
+
+      <div class="carousel">
+        <div class="carousel-inner" id="carouselInner"></div>
+        <ul class="carousel-indicators" id="carouselIndicators"></ul>
+      </div>
+
+      <div class="color-div" id="colorDiv" style="display: none;">
+        <h4>Color</h4>
+        <div class="color-list" id="colorList"></div>
+      </div>
+
+      <div class="storage-div" id="storageDiv" style="display: none;">
+        <h4>Storage</h4>
+        <div class="storage-list" id="storageList"></div>
+      </div>
+
+      <div class="size-div" id="sizeDiv" style="display: none;">
+        <h4>Size</h4>
+        <div class="size-list" id="sizeList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card product-info">
+    <div class="product-title" id="productTitle"></div>
+    <img class="assured-badge" src="https://via.placeholder.com/100?text=Assured" alt="F-Assured">
+    <div class="product-price">
+      <span class="discount" id="discount">0% off</span>
+      <span class="mrp" id="mrp">₹0</span>
+      <span class="price" id="price">₹0</span>
+    </div>
+    <div>
+      <img style="width: 80px;" src="assets/SwOvZ3r.png" alt="">
+    </div>
+
+  </div>
+
+  <div class="card offerend-container">
+    <h4>Offer ends in <span class="offer-timer" id="offerTimer">18:00</span></h4>
+  </div>
+  <div>
+    <img style="width: 100vw;margin-top: 10px;" src="assets/trust2.png" alt="">
+  </div>
+
+  <!-- Description Images Section -->
+  <div class="card" id="descImageContainer" style="display: none; padding: 16px;">
+    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #212121;"></h4>
+    <div class="desc-images-container" id="descImages"></div>
+  </div>
+
+  <div class="button-container">
+    <button class="product-page-buy buynow-button-white" onclick="addToCart()">Add to Cart</button>
+    <button class="product-page-buy buynow-button" onclick="buyNow()">Buy Now</button>
+  </div>
+
+  <script>
+    let productData = null;
+    let currentSlide = 0;
+    let selectedColor = "";
+    let selectedStorage = "";
+    let selectedSize = "";
+
+    function init() {
+      const stored = sessionStorage.getItem('currentProduct');
+      console.log('Raw stored data:', stored);
+
+      if (stored) {
+        productData = JSON.parse(stored);
+        console.log('✅ Product Data Loaded:', productData);
+        console.log('Images Array:', productData.images);
+        console.log('Images Length:', productData.images ? productData.images.length : 0);
+        renderProduct();
+      } else {
+        alert('Product not found!');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function renderProduct() {
+      renderCarousel();
+      renderDescriptionImages();
+      renderColorOptions();
+      renderStorageOptions();
+      renderSizeOptions();
+      updateProductInfo();
+      startOfferTimer();
+    }
+
+    function renderCarousel() {
+      const inner = document.getElementById('carouselInner');
+      const indicators = document.getElementById('carouselIndicators');
+
+      // IMPORTANT: Safely get images array
+      let sliderImages = [];
+
+      if (productData.images && Array.isArray(productData.images) && productData.images.length > 0) {
+        sliderImages = productData.images.slice(0, 3);
+        console.log('📸 Slider Images (first 3):', sliderImages);
+      } else {
+        console.warn('⚠️ No images array found!');
+        sliderImages = [];
+      }
+
+      if (sliderImages.length === 0) {
+        inner.innerHTML = '<div class="carousel-item"><img src="https://via.placeholder.com/350?text=No+Image" alt="Product"></div>';
+        indicators.innerHTML = '<li class="active"></li>';
+        return;
+      }
+
+      inner.innerHTML = sliderImages.map((img, idx) =>
+        `<div class="carousel-item"><img src="${img}" alt="Product ${idx + 1}" onerror="this.src='https://via.placeholder.com/350?text=Image+Error'"></div>`
+      ).join('');
+
+      indicators.innerHTML = sliderImages.map((_, i) =>
+        `<li onclick="goToSlide(${i})" class="${i === 0 ? 'active' : ''}"></li>`
+      ).join('');
+    }
+
+    function renderDescriptionImages() {
+      const descImagesEl = document.getElementById('descImages');
+      const container = document.getElementById('descImageContainer');
+
+      let descImages = [];
+
+      if (productData.images && Array.isArray(productData.images) && productData.images.length > 3) {
+        descImages = productData.images.slice(3, 5);
+        console.log('🖼️ Description Images (4-5):', descImages);
+      }
+
+      if (descImages.length > 0) {
+        container.style.display = 'block';
+        descImagesEl.innerHTML = descImages.map((img, idx) =>
+          `<img src="${img}" alt="Product Detail ${idx + 4}" class="desc-image" onerror="this.src='https://via.placeholder.com/150?text=No+Image'">`
+        ).join('');
+      } else {
+        container.style.display = 'none';
+        console.log('⚠️ No description images (need at least 4 images)');
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      document.getElementById('carouselInner').style.transform = `translateX(-${index * 100}%)`;
+      document.querySelectorAll('.carousel-indicators li').forEach((li, i) => {
+        li.classList.toggle('active', i === index);
+      });
+    }
+
+    function renderColorOptions() {
+      if (!productData.colors || !productData.colors.length) return;
+
+      document.getElementById('colorDiv').style.display = 'block';
+      const list = document.getElementById('colorList');
+
+      list.innerHTML = productData.colors.map((color, i) => `
+        <div class="color-item ${i === 0 ? 'active' : ''}" onclick="selectColor('${color.name}')">
+          <img src="${color.img}" alt="${color.name}" onerror="this.src='https://via.placeholder.com/60?text=${color.name}'">
+          <span class="color-name">${color.name}</span>
+        </div>
+      `).join('');
+
+      selectedColor = productData.colors[0].name;
+    }
+
+    function selectColor(color) {
+      selectedColor = color;
+      document.querySelectorAll('.color-item').forEach(item => item.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      updateProductInfo();
+    }
+
+    function renderStorageOptions() {
+      if (!productData.storages || !productData.storages.length) return;
+
+      document.getElementById('storageDiv').style.display = 'block';
+      const list = document.getElementById('storageList');
+
+      list.innerHTML = productData.storages.map((storage, i) => `
+        <div class="storage-item ${i === 0 ? 'active' : ''}" onclick="selectStorage('${storage}')">
+          <span class="storage-name">${storage}</span>
+        </div>
+      `).join('');
+
+      selectedStorage = productData.storages[0];
+    }
+
+    function selectStorage(storage) {
+      selectedStorage = storage;
+      document.querySelectorAll('.storage-item').forEach(item => item.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      updateProductInfo();
+    }
+
+    function renderSizeOptions() {
+      if (!productData.sizes || !productData.sizes.length) return;
+
+      document.getElementById('sizeDiv').style.display = 'block';
+      const list = document.getElementById('sizeList');
+
+      list.innerHTML = productData.sizes.map((size, i) => `
+        <div class="size-item ${i === 0 ? 'active' : ''}" onclick="selectSize('${size}')">
+          <span class="size-name">${size}</span>
+        </div>
+      `).join('');
+
+      selectedSize = productData.sizes[0];
+    }
+
+    function selectSize(size) {
+      selectedSize = size;
+      document.querySelectorAll('.size-item').forEach(item => item.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      updateProductInfo();
+    }
+
+    function updateProductInfo() {
+      const variant = (productData.variants && productData.variants.find(v =>
+        v.color === selectedColor &&
+        v.storage === selectedStorage &&
+        (v.size === selectedSize || v.size === "")
+      )) || (productData.variants && productData.variants[0]) || {};
+
+      const titleParts = [productData.name];
+      if (selectedColor) titleParts.push(`(${selectedColor}`);
+      if (selectedStorage) titleParts.push(`, ${selectedStorage})`);
+      else if (selectedColor) titleParts.push(')');
+
+      const mrp = variant.mrp || productData.mrp || 0;
+      const sellingPrice = variant.sellingPrice || productData.sellingPrice || 0;
+      const discount = variant.discount || ((mrp > 0) ? Math.round(((mrp - sellingPrice) / mrp) * 100) : 0);
+
+      document.getElementById('productTitle').textContent = titleParts.join(' ');
+      document.getElementById('mrp').textContent = `₹${mrp.toLocaleString()}`;
+      document.getElementById('price').textContent = `₹${sellingPrice}`;
+      document.getElementById('discount').textContent = `${discount}% off`;
+    }
+
+    function startOfferTimer() {
+      let timeLeft = 1080;
+      setInterval(() => {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('offerTimer').textContent =
+          `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        if (--timeLeft < 0) timeLeft = 1080;
+      }, 1000);
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+
+    function addToCart() {
+      const selectedVariant = (productData.variants && productData.variants.find(v =>
+        v.color === selectedColor &&
+        v.storage === selectedStorage &&
+        (v.size === selectedSize || v.size === "")
+      )) || (productData.variants && productData.variants[0]) || {};
+
+      const cartItem = {
+        productId: productData.id,
+        productName: productData.name,
+        thumbnail: productData.thumbnail,
+        color: selectedColor,
+        storage: selectedStorage,
+        size: selectedSize,
+        mrp: selectedVariant.mrp || productData.mrp,
+        sellingPrice: selectedVariant.sellingPrice || productData.sellingPrice,
+        discount: selectedVariant.discount || 0,
+        quantity: 1
+      };
+
+      sessionStorage.setItem('cartItem', JSON.stringify(cartItem));
+      alert('✅ Added to cart!');
+    }
+
+    function buyNow() {
+      const selectedVariant = (productData.variants && productData.variants.find(v =>
+        v.color === selectedColor &&
+        v.storage === selectedStorage &&
+        (v.size === selectedSize || v.size === "")
+      )) || (productData.variants && productData.variants[0]) || {};
+
+      const orderItem = {
+        productId: productData.id,
+        productName: productData.name,
+        thumbnail: productData.thumbnail,
+        color: selectedColor,
+        storage: selectedStorage,
+        size: selectedSize,
+        mrp: selectedVariant.mrp || productData.mrp,
+        sellingPrice: selectedVariant.sellingPrice || productData.sellingPrice,
+        discount: selectedVariant.discount || 0,
+        quantity: 1
+      };
+
+      sessionStorage.setItem('orderItem', JSON.stringify(orderItem));
+      console.log('Proceeding to checkout:', orderItem);
+
+      window.location.href = 'address.html';
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+
+</html>

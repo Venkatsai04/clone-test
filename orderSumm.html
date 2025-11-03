@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Summary - Shop Now!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      background-color: #f1f2f4;
+      padding-bottom: 70px;
+    }
+
+    .header-container {
+      background-color: #fff;
+      padding: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .menu-logo h4 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+      color: #212121;
+    }
+
+    .card {
+      background: white;
+      border-radius: 4px;
+      margin: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .progress-box {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    .progress-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 12px;
+    }
+
+    .address-div {
+      margin-top: 12px;
+    }
+
+    .customer-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 8px;
+    }
+
+    .customer-address,
+    .customer-contact {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .recommended-product {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .recommended-product img {
+      width: 75px;
+      height: 75px;
+      object-fit: contain;
+      border: 1px solid #f0f0f0;
+      border-radius: 4px;
+    }
+
+    .description {
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 14px;
+      color: #212121;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .product-detail {
+      font-size: 12px;
+      color: #878787;
+      margin-bottom: 8px;
+    }
+
+    .rating-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rating-badge {
+      background: #388e3c;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rating-count {
+      color: #878787;
+      font-size: 12px;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .discount-percent {
+      color: #388e3c;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .mrp {
+      text-decoration: line-through;
+      color: #878787;
+      font-size: 14px;
+    }
+
+    .selling_price {
+      color: #212121;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .qty-label {
+      font-size: 14px;
+      color: #212121;
+      font-weight: 500;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid #c2c2c2;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: white;
+      border: none;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #2874f0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .qty-btn:hover {
+      background: #f0f0f0;
+    }
+
+    .qty-btn:disabled {
+      color: #c2c2c2;
+      cursor: not-allowed;
+    }
+
+    .qty-display {
+      width: 40px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+      border-left: 1px solid #c2c2c2;
+      border-right: 1px solid #c2c2c2;
+      height: 32px;
+      line-height: 32px;
+    }
+
+    .assured-badge {
+      width: 77px;
+      margin-top: 8px;
+    }
+
+    .delivery-text {
+      font-size: 12px;
+      color: #212121;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .list-group {
+      list-style: none;
+      padding: 0;
+    }
+
+    .list-group-item {
+      padding: 0;
+      border: none;
+    }
+
+    .price-details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .price-details-header h3 {
+      margin: 0;
+    }
+
+    .expand-icon {
+      transition: transform 0.3s;
+    }
+
+    .expand-icon.expanded {
+      transform: rotate(180deg);
+    }
+
+    .price-detail-div {
+      margin-top: 16px;
+    }
+
+    .product-price-list {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+    }
+
+    .product-price-list .title {
+      font-size: 14px;
+      color: #212121;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .product-price-list .data {
+      font-size: 14px;
+      color: #212121;
+      font-weight: 500;
+    }
+
+    .info-icon {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #878787;
+      border-radius: 50%;
+      color: #878787;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+    }
+
+    .text-success {
+      color: #388e3c !important;
+    }
+
+    .text-danger {
+      color: #d32f2f !important;
+    }
+
+    .product-price-list.total {
+      border-top: 1px dashed #e0e0e0;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .product-price-list.total .title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .product-price-list.total .data {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .savings-box {
+      background: #e8f5e9;
+      padding: 12px;
+      border-radius: 4px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .savings-box svg {
+      width: 16px;
+      height: 16px;
+      fill: #388e3c;
+    }
+
+    .savings-text {
+      color: #388e3c;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sefty-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgb(241, 243, 246);
+      padding: 15px;
+      margin: 8px;
+      border-radius: 4px;
+      gap: 12px;
+    }
+
+    .sefty-img {
+      width: 45px;
+      height: 35px;
+      object-fit: contain;
+    }
+
+    .sefty-txt {
+      color: rgb(113, 116, 120);
+      font-weight: 600;
+      font-size: 12px;
+      flex: 1;
+      max-width: 250px;
+    }
+
+    .button-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 16px;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      z-index: 100;
+    }
+
+    .footer-price {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-price .mrp {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .footer-price .selling_price {
+      font-size: 18px;
+      font-weight: 600;
+      color: #212121;
+    }
+
+    .buynow-button {
+      background: #ffc200;
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .buynow-button:hover {
+      background: #e6b000;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="header-container">
+    <div class="header">
+      <div class="menu-icon" onclick="goBack()">
+        <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+          <path d="M17.556 7.847H1M7.45 1L1 7.877l6.45 6.817" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="menu-logo">
+        <h4>Order Summary</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Indicator -->
+  <div class="card" style="padding: 0;">
+    <div class="progress-box">
+      <svg width="360" height="56" viewBox="0 0 360 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M360 0H0V56H360V0Z" fill="white"/>
+        <circle cx="60" cy="18" r="9.5" fill="#2874F0" stroke="#2874F0"/>
+        <path d="M57 18L59 20L63 16" stroke="white" stroke-width="2" fill="none"/>
+        <circle cx="180" cy="18" r="9.5" fill="#2874F0" stroke="#2874F0"/>
+        <text x="180" y="23" font-size="12" fill="white" text-anchor="middle" font-weight="bold">2</text>
+        <circle cx="300" cy="18" r="9.5" fill="white" stroke="#2874F0"/>
+        <text x="300" y="23" font-size="12" fill="#2874F0" text-anchor="middle" font-weight="bold">3</text>
+        <line x1="78" y1="18" x2="162" y2="18" stroke="#2874F0" stroke-width="2"/>
+        <line x1="198" y1="18" x2="282" y2="18" stroke="#DBDBDB" stroke-width="1"/>
+        <text x="60" y="45" font-size="11" fill="#212121" text-anchor="middle" font-weight="600">Add Address</text>
+        <text x="180" y="45" font-size="11" fill="#212121" text-anchor="middle" font-weight="600">Order Summary</text>
+        <text x="300" y="45" font-size="11" fill="#666666" text-anchor="middle">Payment</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Delivery Address -->
+  <div class="card">
+    <h3>Delivered to:</h3>
+    <div class="address-div">
+      <h4 class="customer-name" id="customer-name"></h4>
+      <div class="customer-address" id="customer-address"></div>
+      <div class="customer-contact" id="customer-contact"></div>
+    </div>
+  </div>
+
+  <!-- Product Details -->
+  <div class="card">
+    <ul class="list-group">
+      <li class="list-group-item">
+        <div class="recommended-product">
+          <img id="item-image" src="" alt="Product">
+          <div class="description">
+            <div class="product-title" id="product-title"></div>
+            <div class="product-detail" id="product-detail"></div>
+            
+            <!-- Rating Section -->
+            <div class="rating-section">
+              <div class="rating-badge">
+                <span>★</span>
+                <span id="rating-value">4.3</span>
+              </div>
+              <span class="rating-count" id="rating-count">(20)</span>
+            </div>
+
+            <!-- Price Section -->
+            <div class="price-section">
+              <span class="discount-percent" id="discount">79% Off</span>
+              <span class="mrp" id="mrp">₹599</span>
+              <span class="selling_price" id="selling-price">₹125</span>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="quantity-selector">
+              <span class="qty-label">Qty:</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="decrementQty()">−</button>
+                <div class="qty-display" id="qty-display">1</div>
+                <button class="qty-btn" onclick="incrementQty()">+</button>
+              </div>
+            </div>
+
+            <img class="assured-badge" src="assets/SwOvZ3r.png" alt="Assured">
+            <div class="delivery-text">Delivery by Nov 6, Thu</div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Price Details -->
+  <div class="card">
+    <div class="price-details-header" onclick="togglePriceDetails()">
+      <h3>Price Details</h3>
+      <svg class="expand-icon" id="expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="#212121">
+        <path d="M7 10l5 5 5-5z"/>
+      </svg>
+    </div>
+    <div class="price-detail-div" id="price-detail-div">
+      <div class="product-price-list">
+        <span class="title">
+          Price (<span id="item-count">1</span> item)
+          <span class="info-icon">i</span>
+        </span>
+        <span class="data" id="total-mrp">₹599</span>
+      </div>
+      <div class="product-price-list">
+        <span class="title">Discount</span>
+        <span class="data text-success" id="discount-amount">-₹467</span>
+      </div>
+      <div class="product-price-list">
+        <span class="title">Convenience Fee
+          <span class="info-icon">i</span>
+        </span>
+        <span class="data text-danger" id="convenience-fee">₹5</span>
+      </div>
+      <div class="product-price-list">
+        <span class="title">Platform Fee
+          <span class="info-icon">i</span>
+        </span>
+        <span class="data text-danger" id="platform-fee">₹4</span>
+      </div>
+      <div class="product-price-list">
+        <span class="title">Delivery Charges</span>
+        <span class="data text-success">FREE</span>
+      </div>
+      <div class="product-price-list total">
+        <span class="title">Total Amount</span>
+        <span class="data" id="total-amount">₹141</span>
+      </div>
+      <div class="savings-box">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <span class="savings-text">You'll save <span id="saved-amount">₹458</span> on this order!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safety Banner -->
+  <div class="sefty-banner">
+    <img class="sefty-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234caf50'/%3E%3Cpath d='M50 20 L50 50 L70 40 Z' fill='white'/%3E%3Cpath d='M30 60 L50 80 L70 50' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E" alt="Secure">
+    <div class="sefty-txt">Safe and secure payments. Easy returns. 100% Authentic products.</div>
+  </div>
+
+  <!-- Footer with Price and Continue Button -->
+  <div class="button-container">
+    <div class="footer-price">
+      <span class="mrp" id="footer-mrp">₹599</span>
+      <span class="selling_price" id="footer-price">₹141</span>
+    </div>
+    <button class="buynow-button" onclick="continueToPayment()">Continue</button>
+  </div>
+
+  <script>
+    let currentQuantity = 1;
+    let orderItem = null;
+    const CONVENIENCE_FEE = 5;
+    const PLATFORM_FEE = 4;
+
+    function goBack() {
+      window.history.back();
+    }
+
+    function togglePriceDetails() {
+      const priceDiv = document.getElementById('price-detail-div');
+      const icon = document.getElementById('expand-icon');
+      
+      if (priceDiv.style.display === 'none') {
+        priceDiv.style.display = 'block';
+        icon.classList.add('expanded');
+      } else {
+        priceDiv.style.display = 'none';
+        icon.classList.remove('expanded');
+      }
+    }
+
+    function incrementQty() {
+      if (currentQuantity < 10) {
+        currentQuantity++;
+        updateQuantityDisplay();
+        updatePrices();
+      }
+    }
+
+    function decrementQty() {
+      if (currentQuantity > 1) {
+        currentQuantity--;
+        updateQuantityDisplay();
+        updatePrices();
+      }
+    }
+
+    function updateQuantityDisplay() {
+      document.getElementById('qty-display').textContent = currentQuantity;
+      document.getElementById('item-count').textContent = currentQuantity;
+    }
+
+    function updatePrices() {
+      if (!orderItem) return;
+
+      const mrpPerItem = orderItem.mrp;
+      const sellingPricePerItem = orderItem.sellingPrice;
+
+      const totalMRP = mrpPerItem * currentQuantity;
+      const totalSellingPrice = sellingPricePerItem * currentQuantity;
+      const totalDiscount = totalMRP - totalSellingPrice;
+      const finalTotal = totalSellingPrice + CONVENIENCE_FEE + PLATFORM_FEE;
+      const totalSavings = totalMRP - finalTotal;
+
+      // Update all price displays
+      document.getElementById('total-mrp').textContent = `₹${totalMRP.toLocaleString()}`;
+      document.getElementById('discount-amount').textContent = `-₹${totalDiscount.toLocaleString()}`;
+      document.getElementById('total-amount').textContent = `₹${finalTotal.toLocaleString()}`;
+      document.getElementById('saved-amount').textContent = `₹${totalSavings.toLocaleString()}`;
+      document.getElementById('footer-mrp').textContent = `₹${totalMRP.toLocaleString()}`;
+      document.getElementById('footer-price').textContent = `₹${finalTotal.toLocaleString()}`;
+
+      // Update order item with new quantity and total
+      orderItem.quantity = currentQuantity;
+      orderItem.finalTotal = finalTotal;
+      sessionStorage.setItem('orderItem', JSON.stringify(orderItem));
+    }
+
+    function loadOrderSummary() {
+      const addressData = JSON.parse(sessionStorage.getItem('addressData'));
+      orderItem = JSON.parse(sessionStorage.getItem('orderItem'));
+
+      if (!addressData || !orderItem) {
+        alert('Order information not found!');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Display address
+      document.getElementById('customer-name').textContent = addressData.fullName;
+      document.getElementById('customer-address').textContent = 
+        `Address: ${addressData.houseNo}, ${addressData.roadName}, ${addressData.city}, ${addressData.state}, ${addressData.pincode}`;
+      document.getElementById('customer-contact').textContent = 
+        `Contact Number: ${addressData.mobileNumber}`;
+
+      // Display product details
+      document.getElementById('item-image').src = orderItem.thumbnail;
+      
+      let productTitle = orderItem.productName;
+      if (orderItem.color) productTitle += ` (${orderItem.color}`;
+      if (orderItem.storage) productTitle += `, ${orderItem.storage})`;
+      else if (orderItem.color) productTitle += ')';
+      
+      document.getElementById('product-title').textContent = productTitle;
+      
+      let productDetail = '';
+      if (orderItem.color) productDetail += `Color: ${orderItem.color}`;
+      if (orderItem.storage) productDetail += ` | Storage: ${orderItem.storage}`;
+      if (orderItem.size) productDetail += ` | Size: ${orderItem.size}`;
+      document.getElementById('product-detail').textContent = productDetail;
+
+      // Display rating
+      const rating = orderItem.rating || 4.3;
+      const reviews = orderItem.reviews || 20;
+      document.getElementById('rating-value').textContent = rating.toFixed(1);
+      document.getElementById('rating-count').textContent = `(${reviews})`;
+
+      // Display prices
+      const mrp = orderItem.mrp;
+      const sellingPrice = orderItem.sellingPrice;
+      const discount = orderItem.discount;
+
+      document.getElementById('discount').textContent = `${discount}% Off`;
+      document.getElementById('mrp').textContent = `₹${mrp.toLocaleString()}`;
+      document.getElementById('selling-price').textContent = `₹${sellingPrice}`;
+
+      // Initialize quantity
+      currentQuantity = orderItem.quantity || 1;
+      updateQuantityDisplay();
+      updatePrices();
+    }
+
+    function continueToPayment() {
+      const orderItem = JSON.parse(sessionStorage.getItem('orderItem'));
+      const finalTotal = orderItem.finalTotal || (orderItem.sellingPrice + CONVENIENCE_FEE + PLATFORM_FEE);
+      
+      window.location.href = `payment.html?amount=${finalTotal}`;
+    }
+
+    window.onload = loadOrderSummary;
+  </script>
+</body>
+</html>
