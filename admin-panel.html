@@ -458,7 +458,6 @@
         transform: translateY(50px);
         opacity: 0;
       }
-
       to {
         transform: translateY(0);
         opacity: 1;
@@ -568,16 +567,13 @@
             <div class="form-group">
               <label for="sizes">Available Sizes (comma-separated)</label>
               <input type="text" id="sizes" placeholder="e.g., S, M, L, XL, XXL or 6, 7, 8, 9, 10">
-              <small style="color: #00ffff; display: block; margin-top: 5px;">💡 For clothing: S, M, L, XL | For shoes:
-                6, 7, 8, 9, 10</small>
+              <small style="color: #00ffff; display: block; margin-top: 5px;">💡 For clothing: S, M, L, XL | For shoes: 6, 7, 8, 9, 10</small>
             </div>
 
             <div class="form-group">
               <label for="imageUrls">Product Images (Up to 5 URLs, one per line)</label>
-              <textarea id="imageUrls" placeholder="Image 1 URL&#10;Image 2 URL&#10;Image 3 URL&#10;..."
-                style="min-height: 120px; font-size: 12px;"></textarea>
-              <small style="color: #00ffff; display: block; margin-top: 5px;">💡 Tip: First 3 images show in slider,
-                remaining 2 in description section</small>
+              <textarea id="imageUrls" placeholder="Image 1 URL&#10;Image 2 URL&#10;Image 3 URL&#10;..." style="min-height: 120px; font-size: 12px;"></textarea>
+              <small style="color: #00ffff; display: block; margin-top: 5px;">💡 Tip: First 3 images show in slider, remaining 2 in description section</small>
             </div>
 
             <div class="form-group">
@@ -600,7 +596,7 @@
       <div id="all-products" class="tab-content">
         <div class="panel-section">
           <h2>All Products</h2>
-
+          
           <!-- Bulk Actions -->
           <div class="bulk-actions">
             <button class="bulk-btn update-prices" onclick="showBulkPriceUpdate()">
@@ -676,20 +672,17 @@
         <div class="panel-section">
           <h2>Analytics Dashboard</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
-            <div
-              style="border: 2px solid rgba(0, 255, 255, 0.3); padding: 30px; border-radius: 12px; text-align: center;">
+            <div style="border: 2px solid rgba(0, 255, 255, 0.3); padding: 30px; border-radius: 12px; text-align: center;">
               <div style="font-size: 48px; color: #00ffff; font-weight: bold;" id="totalVisitsCount">0</div>
               <div style="color: rgba(255, 255, 255, 0.7); margin-top: 10px;">Total Page Visits</div>
             </div>
-            <div
-              style="border: 2px solid rgba(0, 255, 255, 0.3); padding: 30px; border-radius: 12px; text-align: center;">
+            <div style="border: 2px solid rgba(0, 255, 255, 0.3); padding: 30px; border-radius: 12px; text-align: center;">
               <div style="font-size: 48px; color: #00ffff; font-weight: bold;" id="paymentClicksCount">0</div>
               <div style="color: rgba(255, 255, 255, 0.7); margin-top: 10px;">Payment Button Clicks</div>
             </div>
           </div>
 
-          <div
-            style="margin-top: 30px; padding: 20px; background: rgba(0, 255, 255, 0.1); border-radius: 12px; border: 1px solid rgba(0, 255, 255, 0.2);">
+          <div style="margin-top: 30px; padding: 20px; background: rgba(0, 255, 255, 0.1); border-radius: 12px; border: 1px solid rgba(0, 255, 255, 0.2);">
             <p style="color: rgba(255, 255, 255, 0.8); font-size: 12px;">
               <strong>📊 Analytics Info:</strong><br>
               • Total Visits: Tracked every time someone visits the homepage<br>
@@ -706,13 +699,12 @@
   <div class="modal" id="editModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 style="background: linear-gradient(90deg, #00ffff, #ff00ff); -webkit-text-fill-color: transparent;">Edit
-          Product</h2>
+        <h2 style="background: linear-gradient(90deg, #00ffff, #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Edit Product</h2>
         <button class="close-modal" onclick="closeEditModal()">&times;</button>
       </div>
       <form id="editProductForm" onsubmit="updateProduct(event)">
         <input type="hidden" id="editProductId">
-
+        
         <div class="form-group">
           <label for="editProductName">Product Name *</label>
           <input type="text" id="editProductName" required>
@@ -767,39 +759,25 @@
   <div class="modal" id="bulkPriceModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 style="background: linear-gradient(90deg, #00ffff, #ff00ff);  -webkit-text-fill-color: transparent;">Bulk
-          Price Update</h2>
+        <h2 style="background: linear-gradient(90deg, #00ffff, #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bulk Price Update</h2>
         <button class="close-modal" onclick="closeBulkPriceModal()">&times;</button>
       </div>
       <form id="bulkPriceForm" onsubmit="applyBulkPriceUpdate(event)">
-        <div class="form-group">
-          <label for="priceChangeType">Update Type *</label>
-          <select id="priceChangeType"
-            style="width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.6); border: 2px solid rgba(0, 255, 255, 0.3); border-radius: 10px; color: #fff; font-size: 14px;">
-            <option value="percentage">Percentage Change</option>
-            <option value="fixed">Fixed Amount Change</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newMRP">New MRP *</label>
+            <input type="number" id="newMRP" placeholder="e.g., 154900" required>
+          </div>
+          <div class="form-group">
+            <label for="newSellingPrice">New Selling Price *</label>
+            <input type="number" id="newSellingPrice" placeholder="e.g., 99999" required>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="priceChangeValue">Value *</label>
-          <input type="number" id="priceChangeValue" placeholder="e.g., 10 for 10% or 100 for ₹100" required>
-          <small style="color: #00ffff; display: block; margin-top: 5px;">💡 Use negative values to decrease prices
-            (e.g., -10 for 10% off)</small>
-        </div>
-
-        <div class="form-group">
-          <label style="display: flex; align-items: center; cursor: pointer;">
-            <input type="checkbox" id="updateMRP" checked style="width: auto; margin-right: 10px;">
-            Update MRP
-          </label>
-        </div>
-
-        <div class="form-group">
-          <label style="display: flex; align-items: center; cursor: pointer;">
-            <input type="checkbox" id="updateSellingPrice" checked style="width: auto; margin-right: 10px;">
-            Update Selling Price
-          </label>
+        <div style="padding: 15px; background: rgba(0, 255, 255, 0.1); border-radius: 8px; border: 1px solid rgba(0, 255, 255, 0.2); margin-bottom: 20px;">
+          <p style="color: rgba(255, 255, 255, 0.8); font-size: 12px; margin: 0;">
+            <strong>💡 Note:</strong> This will update ALL products to have the same MRP and Selling Price.
+          </p>
         </div>
 
         <div class="button-group">
@@ -1029,10 +1007,30 @@
       event.preventDefault();
 
       const productId = document.getElementById('editProductId').value;
+      
+      const imageUrlsText = document.getElementById('editImageUrls').value.trim();
+      const images = imageUrlsText
+        .split('\n')
+        .map(url => url.trim())
+        .filter(url => url.length > 0)
+        .slice(0, 5);
 
-      const updatedPrices = {
+      const sizesText = document.getElementById('editSizes').value.trim();
+      const sizes = sizesText
+        .split(',')
+        .map(size => size.trim())
+        .filter(size => size.length > 0);
+
+      const updatedProduct = {
+        name: document.getElementById('editProductName').value.trim(),
         mrp: parseInt(document.getElementById('editMrp').value),
         sellingPrice: parseInt(document.getElementById('editSellingPrice').value),
+        rating: parseFloat(document.getElementById('editRating').value),
+        reviews: parseInt(document.getElementById('editReviews').value),
+        images: images,
+        image: images[0],
+        sizes: sizes,
+        description: document.getElementById('editDescription').value.trim(),
         updatedAt: new Date().toISOString()
       };
 
@@ -1041,17 +1039,14 @@
         const doc = window.firebaseDB.doc;
         const setDoc = window.firebaseDB.setDoc;
 
-        // Only update price-related fields
-        await setDoc(doc(db, "products", productId), updatedPrices, { merge: true });
-
+        await setDoc(doc(db, "products", productId), updatedProduct, { merge: true });
         closeEditModal();
         await loadAllProducts();
-        alert('✓ Product prices updated successfully!');
+        alert('✓ Product updated successfully!');
       } catch (error) {
-        alert('✗ Error updating prices: ' + error.message);
+        alert('✗ Error updating product: ' + error.message);
       }
     }
-
 
     // Delete Product from Firebase
     async function deleteProduct(productId) {
@@ -1108,17 +1103,15 @@
     async function applyBulkPriceUpdate(event) {
       event.preventDefault();
 
-      const changeType = document.getElementById('priceChangeType').value;
-      const changeValue = parseFloat(document.getElementById('priceChangeValue').value);
-      const updateMRP = document.getElementById('updateMRP').checked;
-      const updateSellingPrice = document.getElementById('updateSellingPrice').checked;
+      const newMRP = parseInt(document.getElementById('newMRP').value);
+      const newSellingPrice = parseInt(document.getElementById('newSellingPrice').value);
 
-      if (!updateMRP && !updateSellingPrice) {
-        showError('bulkErrorMsg', 'Please select at least one price type to update');
+      if (newSellingPrice > newMRP) {
+        showError('bulkErrorMsg', 'Selling price cannot be greater than MRP');
         return;
       }
 
-      if (!confirm(`Apply ${changeType === 'percentage' ? changeValue + '%' : '₹' + changeValue} change to ${allProducts.length} products?`)) {
+      if (!confirm(`Update all ${allProducts.length} products to MRP: ₹${newMRP} and Selling Price: ₹${newSellingPrice}?`)) {
         return;
       }
 
@@ -1130,25 +1123,11 @@
         let updatedCount = 0;
 
         for (const product of allProducts) {
-          const updates = {};
-
-          if (updateMRP) {
-            if (changeType === 'percentage') {
-              updates.mrp = Math.round(product.mrp * (1 + changeValue / 100));
-            } else {
-              updates.mrp = Math.round(product.mrp + changeValue);
-            }
-          }
-
-          if (updateSellingPrice) {
-            if (changeType === 'percentage') {
-              updates.sellingPrice = Math.round(product.sellingPrice * (1 + changeValue / 100));
-            } else {
-              updates.sellingPrice = Math.round(product.sellingPrice + changeValue);
-            }
-          }
-
-          updates.updatedAt = new Date().toISOString();
+          const updates = {
+            mrp: newMRP,
+            sellingPrice: newSellingPrice,
+            updatedAt: new Date().toISOString()
+          };
 
           await updateDoc(doc(db, "products", product.id), updates);
           updatedCount++;
